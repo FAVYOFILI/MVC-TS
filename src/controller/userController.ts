@@ -4,7 +4,7 @@ import { IUser, userModel } from "../model/userModel";
 
 export const signUpUser = async (req: Request, res: Response): Promise<void> => {
     try {
-        const {name, email, password} = req.body as Partial<IUser>
+        const {name, email, password, } = req.body as Partial<IUser>
 
         if(!name || !email || !password) {
             res.status(400).json({message: "Please all fields are required"})
@@ -14,7 +14,7 @@ export const signUpUser = async (req: Request, res: Response): Promise<void> => 
         const findUser = await userModel.findOne({email})
 
         if(!findUser) {
-            res.status(404).json({message: "Email Not Found"})
+            res.status(404).json({message: "email Not Found"})
         }
 
         const hashPassword = await argon2.hash(password)
@@ -26,7 +26,7 @@ export const signUpUser = async (req: Request, res: Response): Promise<void> => 
 
     }
     catch (err: any) {
-        // res.status(500).json({message: "An error occured", error: err.message})
+        
         res.status(500).json({message: "An error occured", error:(err as Error).message || err})
     }
 }
@@ -61,3 +61,5 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
   
     }
 }
+
+
